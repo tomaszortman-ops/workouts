@@ -1,5 +1,6 @@
 // Workout tracker service worker: keeps the app available offline.
-const V = 'wt-v8';
+const V = 'wt-v9';
+const IMGC = 'wt-img'; // exercise demo photos, kept across app updates
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +10,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== V && k !== IMGC).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -17,6 +18,21 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Exercise demo photos: cache first, kept in their own cache.
+  if (new URL(req.url).hostname === 'raw.githubusercontent.com') {
+    e.respondWith(caches.open(IMGC).then(async c => {
+      const hit = await c.match(req.url, { ignoreVary: true });
+      if (hit) return hit;
+      try {
+        const res = await fetch(req.url, { mode: 'cors' });
+        if (res.ok) c.put(req.url, res.clone());
+        return res;
+      } catch (err) {
+        return new Response('', { status: 504 });
+      }
+    }));
+    return;
+  }
   // App page: answer from the cache at once (works offline), refresh the copy in the background.
   if (req.mode === 'navigate') {
     e.respondWith(caches.open(V).then(async c => {
