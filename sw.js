@@ -1,5 +1,5 @@
 // Workout tracker service worker: keeps the app available offline.
-const V = 'wt-v4';
+const V = 'wt-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
