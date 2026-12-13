@@ -373,7 +373,7 @@ const kindOf=e=>e.u==='min'?'k':e.t?'h':'r';
 
 /* State */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cur=LS.get('wt_cur',null),hist=LS.get('wt_hist',[]),tpls=LS.get('wt_tpl',[]),ed=LS.get('wt_ed',null),cfg={wake:true,live:true,nvib:true,loud:true,media:false,tone:'classic',...LS.get('wt_cfg',{})},armed=null,openId=null,progEx=null,T=null,beeped=0,ac=null,wl=null,pq='',pg='All',KN=new Map(),swReg=null,instP=null,persisted=null;
+let cur=LS.get('wt_cur',null),hist=LS.get('wt_hist',[]),tpls=LS.get('wt_tpl',[]),ed=LS.get('wt_ed',null),cfg={wake:true,live:true,nvib:true,boost:false,media:false,tone:'softbell',...LS.get('wt_cfg',{})};delete cfg.loud,armed=null,openId=null,progEx=null,T=null,beeped=0,ac=null,wl=null,pq='',pg='All',KN=new Map(),swReg=null,instP=null,persisted=null;
 if(!Array.isArray(hist))hist=[];if(!Array.isArray(tpls))tpls=[];
 hist.sort((a,b)=>b.start-a.start);
 if(cur&&!cur.tpl&&P[cur.key])cur.tpl=clone(P[cur.key]);
@@ -482,12 +482,12 @@ function setV(){
 <div class="card"><h3>Backup</h3><p>Your log is stored only on this phone. Save a backup regularly so you can restore it after a phone reset, on a new phone, or if browser data is cleared.</p><p class="note">Last backup: ${bkTxt()} · ${hist.length} workouts · ${tpls.length} templates</p><div class="sm"><button class="acc" data-a="bshare">Share backup (Google Drive, email…)</button><button data-a="bsave">Save to phone (Downloads)</button></div></div>
 <div class="card"><h3>Restore or import</h3><p>Pick a backup file. Workouts and templates are merged, so nothing you already have is deleted.</p><label class="lbl" for="bfile">Backup file (.json or .txt)</label><input type="file" id="bfile" accept=".json,.txt,application/json,text/plain"><p class="note" style="margin-top:12px">Or paste data, e.g. from "Copy all data" in the old app:</p><textarea id="bpaste" aria-label="Paste backup data"></textarea><div class="sm"><button data-a="bpaste">Import pasted data</button></div></div>
 <div class="card"><h3>Alerts</h3><p>Rest timers beep each second from 5 and play an end sound at 0. Sound follows your media volume, the same as YouTube Music.</p><span class="lbl" style="margin-top:12px">Sound style: tap ▶ to hear the 5-second countdown and end sound, then tap a name to choose it</span>
-<div class="list">${Object.entries(TONES).map(([k,t])=>`<div class="pr"><button class="chip${cfg.tone===k?' on':''}" data-a="pick" data-tone="${k}" aria-pressed="${cfg.tone===k}" style="flex:1;text-align:left">${esc(t.name)}</button><button data-a="stest" data-tone="${k}" aria-label="Play ${esc(t.name)}">▶</button></div>`).join('')}</div>
-<p class="note">The voice option speaks while the app is on screen. With the screen locked it uses the soft chime instead.</p>
+<div class="list">${TORDER.map(k=>[k,TONES[k]]).map(([k,t])=>`<div class="pr"><button class="chip${cfg.tone===k?' on':''}" data-a="pick" data-tone="${k}" aria-pressed="${cfg.tone===k}" style="flex:1;text-align:left">${esc(t.name)}</button><button data-a="stest" data-tone="${k}" aria-label="Play ${esc(t.name)}">▶</button></div>`).join('')}</div>
+<p class="note">The voice styles speak while the app is on screen; with the screen locked they use the soft bell instead.</p>
 <div class="sm"><button class="acc" data-a="stest">Test full countdown (sound + vibration)</button></div>
 <label class="sw"><span>Keep screen on during workouts (recommended: the timer stops when the screen locks)</span><input type="checkbox" id="cwake" ${cfg.wake?'checked':''}></label>
-<label class="sw" style="margin-top:12px"><span><b>Extra loud beeps</b>: a punchier version of each sound so it cuts through music in your earphones</span><input type="checkbox" id="cloud" ${cfg.loud?'checked':''}></label>
-<p class="note">A web app can't lower YouTube Music's volume, so the beeps play on top of it. If they're still hard to hear, Digital watch and Coach whistle cut through music best.</p></div>
+<label class="sw" style="margin-top:12px"><span><b>Volume boost</b>: makes every sound a bit fuller and louder, without making it higher. Try it if you struggle to hear the sounds over music.</span><input type="checkbox" id="cloud" ${cfg.boost?'checked':''}></label>
+<p class="note">A web app can't lower YouTube Music's volume, so the beeps play on top of it. The soft styles at the top of the list are lower and gentler; the original styles further down are sharper and easier to hear over loud music.</p></div>
 <div class="card"><h3>Vibration</h3><p>Android only lets a web app vibrate while it is on screen. With the screen locked, the "Go!" notification vibrates instead, using your phone's notification vibration.</p>
 <label class="sw"><span><b>Vibrate using notifications</b>: a notification buzzes 5 seconds before rest ends and again at "Go!". Uses your phone's notification vibration, so it works even when touch vibration is off and when the screen is locked.</span><input type="checkbox" id="cnvib" ${cfg.nvib?'checked':''}></label>
 <div class="sm"><button data-a="vtest">Test vibration (screen on)</button><button data-a="ntest">Test notification vibration</button></div>
@@ -497,7 +497,7 @@ function setV(){
 <label class="sw"><span>Show the workout notification</span><input type="checkbox" id="clive" ${cfg.live?'checked':''}></label>
 <label class="sw" style="margin-top:14px"><span><b>Live countdown on the lock screen (experimental)</b>: shows as a media player with the rest countdown and next exercise. ⏭ skips rest, ⏩/⏪ add or remove 15 s, ⏸ turns it off until you tap the app. It keeps the app awake while locked, so the 5-second beeps still play. <b>It may pause YouTube Music</b> and uses a little more battery.</span><input type="checkbox" id="cmedia" ${cfg.media?'checked':''}></label>
 <p class="note">Notifications need to be allowed for the vibration option above to work. Samsung: to see the details while locked, go to Settings → Notifications → Lock screen notifications and choose to show content.</p></div>
-<div class="card"><h3>App and storage</h3><p>Installed on home screen: <b>${inst?'yes':'no'}</b>${!inst&&instP?'':''}</p>${!inst&&instP?'<div class="sm"><button class="acc" data-a="install">Install app</button></div>':!inst?'<p class="note">In Chrome: menu ⋮ → Add to home screen → Install. In Samsung Internet: menu ☰ → Add page to → Home screen.</p>':''}<p>Protected from automatic clearing: <b>${persisted===true?'yes':persisted===false?'not yet':'checking…'}</b></p>${persisted===false?'<div class="sm"><button data-a="persist">Ask to protect storage</button></div><p class="note">Installed apps are usually granted this. Clearing the site\'s data in browser settings still deletes it, so keep backups.</p>':''}<p class="note">Works fully offline once opened. Version 1.5</p></div>
+<div class="card"><h3>App and storage</h3><p>Installed on home screen: <b>${inst?'yes':'no'}</b>${!inst&&instP?'':''}</p>${!inst&&instP?'<div class="sm"><button class="acc" data-a="install">Install app</button></div>':!inst?'<p class="note">In Chrome: menu ⋮ → Add to home screen → Install. In Samsung Internet: menu ☰ → Add page to → Home screen.</p>':''}<p>Protected from automatic clearing: <b>${persisted===true?'yes':persisted===false?'not yet':'checking…'}</b></p>${persisted===false?'<div class="sm"><button data-a="persist">Ask to protect storage</button></div><p class="note">Installed apps are usually granted this. Clearing the site\'s data in browser settings still deletes it, so keep backups.</p>':''}<p class="note">Works fully offline once opened. Version 1.6</p></div>
 <div class="card"><h3>Delete everything</h3><p>Removes all workouts and templates from this phone.</p><div class="sm"><button data-a="wipe">${armed==='wipe'?'Tap again to delete all data':'Delete all data'}</button></div></div>`;
 }
 const bkData=()=>({app:'workout-tracker',version:1,exported:new Date().toISOString(),workouts:hist,templates:tpls});
@@ -553,35 +553,40 @@ function tone(f,d,v=.6){if(!ac)return;try{const o=ac.createOscillator(),g=ac.cre
 let vibOK=null;const buzz=p=>{try{vibOK=navigator.vibrate?navigator.vibrate(p):false}catch(e){vibOK=false}return vibOK};
 /* Sounds: each style has a countdown tick (c), a last tick (c1) and an end sound. Clips are synthesised on the phone. */
 const SR=22050;
+const BELL_S=[[1,1],[2.01,.3],[2.92,.14],[4.13,.05]];
 const TONES={
+ softbell:{name:'Soft bell (low, gentle)',c:[{f:587,d:.45,dec:9,att:.006,h:BELL_S}],c1:[{f:784,d:.55,dec:8,att:.006,h:BELL_S}],end:[0,.55,1.1].map(at=>({at,f:523,d:1.7,dec:2.2,att:.006,h:BELL_S}))},
+ softwhistle:{name:'Soft whistle (low, gentle)',c:[{f:1047,d:.16,dec:4,att:.02}],c1:[{f:1319,d:.2,dec:4,att:.02}],end:[{f:1568,d:.5,vib:6,att:.04,h:[[1,1],[2,.04]]},{at:.7,f:1568,d:.9,vib:6,att:.04,h:[[1,1],[2,.04]]}]},
+ voicebell:{name:'Voice countdown + soft bell',c:null,c1:null,end:null},
  classic:{name:'Classic beep',c:[{f:880,d:.22,w:'tri'}],c1:[{f:1175,d:.26,w:'tri'}],end:[{f:1046,d:.35,w:'tri'},{at:.43,f:1046,d:.35,w:'tri'},{at:.86,f:1318,d:.7,w:'tri'}]},
  chime:{name:'Soft chime',c:[{f:1568,d:.5,dec:9,h:[[1,1],[2.76,.25],[5.4,.08]]}],c1:[{f:2093,d:.6,dec:8,h:[[1,1],[2.76,.25],[5.4,.08]]}],end:[1047,1319,1568,2093].map((f,i)=>({at:i*.16,f,d:1.5,dec:3,h:[[1,1],[2.76,.22],[5.4,.07]]}))},
  digital:{name:'Digital watch',c:[{f:2730,d:.07,w:'sq',v:.5}],c1:[{f:2730,d:.07,w:'sq',v:.5},{at:.12,f:2730,d:.07,w:'sq',v:.5}],end:[0,.12,.45,.57,.9,1.02].map(at=>({at,f:2730,d:.08,w:'sq',v:.5}))},
  wood:{name:'Wood block',c:[{f:780,d:.12,dec:35,h:[[1,1],[2.3,.4]]}],c1:[{f:1040,d:.14,dec:30,h:[[1,1],[2.3,.4]]}],end:[{f:1040,d:.14,dec:30,h:[[1,1],[2.3,.4]]},{at:.18,f:1040,d:.14,dec:30,h:[[1,1],[2.3,.4]]},{at:.36,f:1390,d:.3,dec:18,h:[[1,1],[2.3,.4]]}]},
- bell:{name:'Boxing bell',c:[{f:1200,d:.09,dec:25,w:'tri'}],c1:[{f:1500,d:.1,dec:22,w:'tri'}],end:[0,.5,1].map(at=>({at,f:830,d:1.6,dec:2.6,h:[[1,1],[2.01,.55],[2.92,.4],[4.13,.25],[5.4,.12]]}))},
- whistle:{name:'Coach whistle',c:[{f:1800,d:.12,dec:6}],c1:[{f:2200,d:.15,dec:6}],end:[{f:2900,d:.45,vib:28,h:[[1,1],[2,.12]]},{at:.6,f:2900,d:.9,vib:28,h:[[1,1],[2,.12]]}]},
+ bell:{name:'Boxing bell (original)',c:[{f:1200,d:.09,dec:25,w:'tri'}],c1:[{f:1500,d:.1,dec:22,w:'tri'}],end:[0,.5,1].map(at=>({at,f:830,d:1.6,dec:2.6,h:[[1,1],[2.01,.55],[2.92,.4],[4.13,.25],[5.4,.12]]}))},
+ whistle:{name:'Coach whistle (original)',c:[{f:1800,d:.12,dec:6}],c1:[{f:2200,d:.15,dec:6}],end:[{f:2900,d:.45,vib:28,h:[[1,1],[2,.12]]},{at:.6,f:2900,d:.9,vib:28,h:[[1,1],[2,.12]]}]},
  voice:{name:'Voice: "five, four… go"',c:null,c1:null,end:null}
 };
+const TORDER=['softbell','softwhistle','voicebell','voice','bell','whistle','classic','chime','wood','digital'];
 function synth(notes){let len=0;for(const n of notes)len=Math.max(len,(n.at||0)+n.d);const N=Math.ceil((len+.02)*SR),out=new Float32Array(N);
- for(const nt of notes){const s0=Math.round((nt.at||0)*SR),m=Math.round(nt.d*SR),fa=Math.round(.004*SR),h=nt.h||[[1,1]],ph=h.map(()=>0);
+ for(const nt of notes){const s0=Math.round((nt.at||0)*SR),m=Math.round(nt.d*SR),fa=Math.max(1,Math.round((nt.att||.004)*SR)),h=nt.h||[[1,1]],ph=h.map(()=>0);
   for(let i=0;i<m&&s0+i<N;i++){const t=i/SR;let env=Math.min(1,i/fa,(m-i)/fa);if(nt.dec)env*=Math.exp(-t*nt.dec);
    const f=nt.f*(nt.vib?1+.025*Math.sin(2*Math.PI*nt.vib*t):1);let x=0;
    h.forEach(([k,a],j)=>{ph[j]+=2*Math.PI*f*k/SR;const p=ph[j];x+=a*(nt.w==='sq'?(Math.sin(p)>=0?1:-1):nt.w==='tri'?2/Math.PI*Math.asin(Math.sin(p)):Math.sin(p))});
    out[s0+i]+=x*env*(nt.v||1)}}
  let pk=0;for(const x of out)pk=Math.max(pk,Math.abs(x));if(pk>0)for(let i=0;i<N;i++)out[i]/=pk;
- if(cfg.loud){const d=4,td=Math.tanh(d);for(let i=0;i<N;i++)out[i]=Math.tanh(d*out[i])/td}
+ if(cfg.boost){const d=1.8,td=Math.tanh(d);for(let i=0;i<N;i++)out[i]=Math.tanh(d*out[i])/td}
  for(let i=0;i<N;i++)out[i]*=.95;return out}
 function toWav(f){const n=f.length,v=new DataView(new ArrayBuffer(44+n*2)),ws=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))};
  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,f[i]))*32767),true);
  return URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'}))}
 const SC={};
-function clip(tone,k){if(!TONES[tone]||!TONES[tone][k])tone='chime';const id=tone+'.'+k+(cfg.loud?'.L':'');if(!SC[id]){const f=synth(TONES[tone][k]);SC[id]={f,url:null,buf:null}}const c=SC[id];
+function clip(tone,k){if(!TONES[tone]||!TONES[tone][k])tone='softbell';const id=tone+'.'+k+(cfg.boost?'.B':'');if(!SC[id]){const f=synth(TONES[tone][k]);SC[id]={f,url:null,buf:null}}const c=SC[id];
  if(ac&&!c.buf){try{c.buf=ac.createBuffer(1,c.f.length,SR);c.buf.getChannelData(0).set(c.f)}catch(e){}}return c}
 function playBuf(tone,k,at){audio();if(!ac)return null;const c=clip(tone,k);if(!c.buf)return null;try{const s=ac.createBufferSource();s.buffer=c.buf;s.connect(ac.destination);s.start(at||0);return s}catch(e){return null}}
 const SAY={c:null,c1:'one',end:'go'};
-function speak(k,n){try{const u=new SpeechSynthesisUtterance(k==='end'?'Go!':String(n||1));u.lang='en-GB';u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){playBuf('chime',k)}}
-function beepAs(tone,k,n){if(tone==='voice'){speak(k,n);return}
+function speak(k,n){try{const u=new SpeechSynthesisUtterance(k==='end'?'Go!':String(n||1));u.lang='en-GB';u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){playBuf('softbell',k)}}
+function beepAs(tone,k,n){if(tone==='voicebell'){if(k==='end')playBuf('softbell','end');else speak(k,n);return}if(tone==='voice'){speak(k,n);return}
  playBuf(tone,k)}
 function beep(k,n){beepAs(cfg.tone,k,n)}
 function endSound(){beep('end',0);buzz([700,200,700,200,1000])}
@@ -610,7 +615,7 @@ function notifyOld(t){try{if(!('Notification' in window)||Notification.permissio
 let schedN=[];
 function cancelSched(){schedN.forEach(n=>{try{n.stop()}catch(e){}});schedN=[]}
 function schedT(){cancelSched();if(!T||T.done)return;audio();if(!ac)return;try{
- const now=ac.currentTime,sec=(T.end-Date.now())/1000;if(sec<=0)return;const endAt=now+sec,tn=cfg.tone==='voice'?'chime':cfg.tone,add=x=>{if(x)schedN.push(x)};
+ const now=ac.currentTime,sec=(T.end-Date.now())/1000;if(sec<=0)return;const endAt=now+sec,tn=(cfg.tone==='voice'||cfg.tone==='voicebell')?'softbell':cfg.tone,add=x=>{if(x)schedN.push(x)};
  for(let k=5;k>=1;k--){const at=endAt-k;if(at>now+.05)add(playBuf(tn,k===1?'c1':'c',at))}
  add(playBuf(tn,'end',endAt));
  const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.0006;o.frequency.value=50;o.connect(g);g.connect(ac.destination);o.start(now);o.stop(endAt+2.5);schedN.push(o);
@@ -740,7 +745,7 @@ document.addEventListener('change',ev=>{if(ev.target.id==='pe'){progEx=ev.target
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(T&&!T.done&&T.sch){if(T.end-Date.now()>6000){cancelSched();T.sch=false}}if(cur&&view==='work')wake();tick()}else if(T&&!T.done)schedT()});
 addEventListener('online',status);addEventListener('offline',status);
 setInterval(tick,250);
-document.addEventListener('change',ev=>{if(ev.target.id==='cloud'){cfg.loud=ev.target.checked;LS.set('wt_cfg',cfg);for(const k in SC)delete SC[k];toast(cfg.loud?'Extra loud on':'Normal volume')}
+document.addEventListener('change',ev=>{if(ev.target.id==='cloud'){cfg.boost=ev.target.checked;LS.set('wt_cfg',cfg);for(const k in SC)delete SC[k];toast(cfg.boost?'Volume boost on':'Volume boost off')}
  else if(ev.target.id==='cnvib'){cfg.nvib=ev.target.checked;LS.set('wt_cfg',cfg)}
  else if(ev.target.id==='cmedia'){cfg.media=ev.target.checked;LS.set('wt_cfg',cfg);if(cfg.media){if(cur)mediaStart();toast(cur?'Lock-screen countdown on':'It starts with your next workout')}else mediaStop()}
  else if(ev.target.id==='clive'){cfg.live=ev.target.checked;LS.set('wt_cfg',cfg);if(cfg.live)liveN(T&&T.kind==='rest'?'rest':'plain');else clearN()}
