@@ -1,5 +1,5 @@
 // Workout tracker service worker: keeps the app available offline.
-const V = 'wt-v9';
+const V = 'wt-v10';
 const IMGC = 'wt-img'; // exercise demo photos, kept across app updates
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 

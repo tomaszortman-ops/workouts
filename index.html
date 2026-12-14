@@ -92,15 +92,52 @@ header p{margin:2px 0 0;color:#b9bcc0;font-size:15px}
 .dot{min-height:38px;min-width:38px;padding:0;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .dot.dn{background:var(--ok);border-color:var(--ok);color:#fff}
 .dot.cur{outline:3px solid var(--acc);outline-offset:1px}
-.focus .ex h3{font-size:32px}
-.focus .ex .pl{font-size:17px}
+.focus .ex h3{font-size:24px}
+.focus .ex .pl{font-size:14px}
 .focus .st{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 66px}
-.focus .st input{height:58px;font-size:22px}
-.focus .st .n{font-size:24px}
-.focus .ck{min-height:58px;font-size:26px}
+.focus .st input{height:48px;font-size:20px}
+.focus .st .n{font-size:20px;line-height:1.05}
+.focus .ck{min-height:48px;font-size:22px}
 .fnav{display:flex;gap:8px;margin:12px 0 0}
 .fnav button{flex:1;min-height:54px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fnav button:disabled{opacity:.4}
+body.wf header{display:none}
+body.wf,body.wf.tmon{padding-bottom:0;overflow:hidden}
+body.wf #app{height:calc(100dvh - 62px - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding-top:8px;padding-bottom:6px;overflow:hidden}
+body.wf.tmon #app{height:calc(100dvh - 62px - var(--tmh,104px) - env(safe-area-inset-bottom))}
+body.wf .wh{margin:0 0 2px;flex-wrap:nowrap}
+body.wf .wh h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.wf .el{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.wf .wh>div:first-child{flex:1;min-width:0}
+body.wf .wbt{flex:none;flex-wrap:nowrap}
+body.wf .wbt button{min-height:38px;font-size:14px;padding:0 12px}
+body.wf .dots{flex-wrap:nowrap;overflow-x:auto;margin:4px 0;padding:3px;gap:5px;flex:none}
+body.wf .dot{min-height:30px;min-width:30px;height:30px;font-size:13px;flex:none}
+body.wf .focus{flex:1;min-height:0;display:flex}
+body.wf .focus .ex{flex:1;min-height:0;margin:2px 0;padding:12px;display:flex;flex-direction:column;overflow:auto}
+body.wf .focus .ex .m{font-size:13px}
+body.wf .focus .ex .pl{margin-top:2px}
+body.wf .focus .ex .last{font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+body.wf .focus .up{padding:5px 8px;font-size:12.5px;margin-top:6px;flex-wrap:nowrap;line-height:1.3}
+body.wf .focus .up button{flex:none}
+body.wf .focus .up button{min-height:34px;font-size:13px}
+body.wf .focus .nt{font-size:13px;padding:4px 8px;margin-top:6px}
+body.wf .focus .sets{flex:1 1 auto;min-height:110px;overflow:auto;margin-top:8px;align-content:start}
+body.wf .focus .ef{margin-bottom:2px}
+body.wf .focus .ef button{min-height:32px}
+body.wf .focus .sm{margin-top:8px}
+body.wf .focus .sm button{min-height:36px;font-size:13px;padding:0 10px}
+body.wf .fnav{margin:6px 0 0;flex:none}
+body.wf .fnav button{min-height:46px;font-size:15px}
+body.wf .swn{display:none}
+body.wf .st .n small{display:block;font:600 10px var(--f);color:var(--acc)}
+body.wf #tm{bottom:calc(58px + env(safe-area-inset-bottom))}
+body.wf #tm .in{padding:6px 10px;gap:4px 8px;margin-bottom:6px}
+body.wf #tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.wf #tt{font-size:30px}
+body.wf #tl{font-size:13px}
+body.wf #tm .bt button{min-height:40px;padding:0 10px}
+body.wf #tm .bar{height:4px}
 .cal .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .cal .ch b{font-size:17px;text-align:center}
 .cal .ch button{min-width:44px;padding:0;font-size:22px}
@@ -147,8 +184,8 @@ input[type=file]{width:100%;max-width:100%;font-size:14px}
 .eh2{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pb2{display:flex;gap:6px;align-items:center;flex:none}
 html.fs-l .isc li{font-size:18px}html.fs-xl .isc li{font-size:21px}
-html.fs-l body{font-size:18px}html.fs-l .note{font-size:16px}html.fs-l .lbl{font-size:16px}html.fs-l .row p{font-size:16px}html.fs-l .row h3{font-size:26px}html.fs-l .ex h3{font-size:29px}html.fs-l .ex .m{font-size:16px}html.fs-l .ex .pl{font-size:17px}html.fs-l .ex .last{font-size:16px}html.fs-l .up{font-size:16px}html.fs-l .st.h{font-size:14px}html.fs-l .st input{font-size:18px}html.fs-l .st .n{font-size:23px}html.fs-l .sm button{font-size:16px}html.fs-l .chip{font-size:16px}html.fs-l .pr b{font-size:18px}html.fs-l .pr small{font-size:15px}html.fs-l .rt b{font-size:18px}html.fs-l .rt small{font-size:15px}html.fs-l .tag{font-size:15px}html.fs-l .stat small{font-size:15px}html.fs-l .stat b{font-size:39px}html.fs-l .upl p{font-size:17px}html.fs-l .det p{font-size:17px}html.fs-l .card p{font-size:17px}html.fs-l .el{font-size:16px}html.fs-l .fl{font-size:14px}html.fs-l .fl input{font-size:18px}html.fs-l .ef button{font-size:15px}html.fs-l .nt{font-size:16px}html.fs-l .mr{font-size:16px}html.fs-l .br{font-size:16px}html.fs-l header p{font-size:17px}html.fs-l #tl{font-size:16px}html.fs-l .tx{font-size:18px}html.fs-l select{font-size:18px}html.fs-l .today p{font-size:18px}html.fs-l .cd{font-size:17px}html.fs-l .focus .ex h3{font-size:37px}html.fs-l .focus .ex .pl{font-size:20px}html.fs-l .focus .st input{font-size:25px}html.fs-l .focus .st .n{font-size:28px}html.fs-l .focus .ck{font-size:30px}html.fs-l .fnav button{font-size:18px}html.fs-l .warn p{font-size:17px}
-html.fs-xl body{font-size:21px}html.fs-xl .note{font-size:18px}html.fs-xl .lbl{font-size:18px}html.fs-xl .row p{font-size:18px}html.fs-xl .row h3{font-size:30px}html.fs-xl .ex h3{font-size:32px}html.fs-xl .ex .m{font-size:18px}html.fs-xl .ex .pl{font-size:20px}html.fs-xl .ex .last{font-size:18px}html.fs-xl .up{font-size:18px}html.fs-xl .st.h{font-size:16px}html.fs-xl .st input{font-size:21px}html.fs-xl .st .n{font-size:26px}html.fs-xl .sm button{font-size:18px}html.fs-xl .chip{font-size:18px}html.fs-xl .pr b{font-size:21px}html.fs-xl .pr small{font-size:17px}html.fs-xl .rt b{font-size:21px}html.fs-xl .rt small{font-size:17px}html.fs-xl .tag{font-size:17px}html.fs-xl .stat small{font-size:17px}html.fs-xl .stat b{font-size:44px}html.fs-xl .upl p{font-size:20px}html.fs-xl .det p{font-size:20px}html.fs-xl .card p{font-size:20px}html.fs-xl .el{font-size:18px}html.fs-xl .fl{font-size:16px}html.fs-xl .fl input{font-size:21px}html.fs-xl .ef button{font-size:17px}html.fs-xl .nt{font-size:18px}html.fs-xl .mr{font-size:18px}html.fs-xl .br{font-size:18px}html.fs-xl header p{font-size:20px}html.fs-xl #tl{font-size:18px}html.fs-xl .tx{font-size:21px}html.fs-xl select{font-size:21px}html.fs-xl .today p{font-size:21px}html.fs-xl .cd{font-size:20px}html.fs-xl .focus .ex h3{font-size:42px}html.fs-xl .focus .ex .pl{font-size:22px}html.fs-xl .focus .st input{font-size:29px}html.fs-xl .focus .st .n{font-size:31px}html.fs-xl .focus .ck{font-size:34px}html.fs-xl .fnav button{font-size:21px}html.fs-xl .warn p{font-size:20px}
+html.fs-l body{font-size:18px}html.fs-l .note{font-size:16px}html.fs-l .lbl{font-size:16px}html.fs-l .row p{font-size:16px}html.fs-l .row h3{font-size:26px}html.fs-l .ex h3{font-size:29px}html.fs-l .ex .m{font-size:16px}html.fs-l .ex .pl{font-size:17px}html.fs-l .ex .last{font-size:16px}html.fs-l .up{font-size:16px}html.fs-l .st.h{font-size:14px}html.fs-l .st input{font-size:18px}html.fs-l .st .n{font-size:23px}html.fs-l .sm button{font-size:16px}html.fs-l .chip{font-size:16px}html.fs-l .pr b{font-size:18px}html.fs-l .pr small{font-size:15px}html.fs-l .rt b{font-size:18px}html.fs-l .rt small{font-size:15px}html.fs-l .tag{font-size:15px}html.fs-l .stat small{font-size:15px}html.fs-l .stat b{font-size:39px}html.fs-l .upl p{font-size:17px}html.fs-l .det p{font-size:17px}html.fs-l .card p{font-size:17px}html.fs-l .el{font-size:16px}html.fs-l .fl{font-size:14px}html.fs-l .fl input{font-size:18px}html.fs-l .ef button{font-size:15px}html.fs-l .nt{font-size:16px}html.fs-l .mr{font-size:16px}html.fs-l .br{font-size:16px}html.fs-l header p{font-size:17px}html.fs-l #tl{font-size:16px}html.fs-l .tx{font-size:18px}html.fs-l select{font-size:18px}html.fs-l .today p{font-size:18px}html.fs-l .cd{font-size:17px}html.fs-l .focus .ex h3{font-size:27px}html.fs-l .focus .ex .pl{font-size:16px}html.fs-l .focus .st input{font-size:22px}html.fs-l .focus .st .n{font-size:22px}html.fs-l .focus .ck{font-size:25px}html.fs-l .fnav button{font-size:18px}html.fs-l .warn p{font-size:17px}
+html.fs-xl body{font-size:21px}html.fs-xl .note{font-size:18px}html.fs-xl .lbl{font-size:18px}html.fs-xl .row p{font-size:18px}html.fs-xl .row h3{font-size:30px}html.fs-xl .ex h3{font-size:32px}html.fs-xl .ex .m{font-size:18px}html.fs-xl .ex .pl{font-size:20px}html.fs-xl .ex .last{font-size:18px}html.fs-xl .up{font-size:18px}html.fs-xl .st.h{font-size:16px}html.fs-xl .st input{font-size:21px}html.fs-xl .st .n{font-size:26px}html.fs-xl .sm button{font-size:18px}html.fs-xl .chip{font-size:18px}html.fs-xl .pr b{font-size:21px}html.fs-xl .pr small{font-size:17px}html.fs-xl .rt b{font-size:21px}html.fs-xl .rt small{font-size:17px}html.fs-xl .tag{font-size:17px}html.fs-xl .stat small{font-size:17px}html.fs-xl .stat b{font-size:44px}html.fs-xl .upl p{font-size:20px}html.fs-xl .det p{font-size:20px}html.fs-xl .card p{font-size:20px}html.fs-xl .el{font-size:18px}html.fs-xl .fl{font-size:16px}html.fs-xl .fl input{font-size:21px}html.fs-xl .ef button{font-size:17px}html.fs-xl .nt{font-size:18px}html.fs-xl .mr{font-size:18px}html.fs-xl .br{font-size:18px}html.fs-xl header p{font-size:20px}html.fs-xl #tl{font-size:18px}html.fs-xl .tx{font-size:21px}html.fs-xl select{font-size:21px}html.fs-xl .today p{font-size:21px}html.fs-xl .cd{font-size:20px}html.fs-xl .focus .ex h3{font-size:30px}html.fs-xl .focus .ex .pl{font-size:17px}html.fs-xl .focus .st input{font-size:25px}html.fs-xl .focus .st .n{font-size:25px}html.fs-xl .focus .ck{font-size:27px}html.fs-xl .fnav button{font-size:21px}html.fs-xl .warn p{font-size:20px}
 </style>
 
 <style>
@@ -567,12 +604,12 @@ function exCard(e,i){
  if(k==='r'){
   const rd=readyFor(e,l),dn=c.sets.filter(s=>s.done),top=dn.length>=e.s&&dn.every(s=>(num(s.r)||0)>=e.r[1]),hardNow=dn.some(s=>+s.e===3);
   if(top)flag=hardNow?`<div class="up wa">Top of the range today, but some sets felt hard. It will say to stay at this weight next time.</div>`:`<div class="up">✓ Top of the range on every set today. This exercise will be flagged to add weight next time.</div>`;
-  else if(rd&&rd.ok)flag=rd.next?`<div class="up"><span>↑ Ready to add weight: ${esc(rd.hi)} reps on every set last time at ${esc(rd.w)} kg</span><button data-a="apply" data-i="${i}" data-w="${rd.next}">Use ${rd.next} kg</button></div>`:`<div class="up">↑ Top of the range last time: add reps or a harder version</div>`;
+  else if(rd&&rd.ok)flag=rd.next?`<div class="up"><span>${cfg.wview==='focus'?`↑ Add weight: ${esc(rd.hi)} reps on all sets last time at ${esc(rd.w)} kg`:`↑ Ready to add weight: ${esc(rd.hi)} reps on every set last time at ${esc(rd.w)} kg`}</span><button data-a="apply" data-i="${i}" data-w="${rd.next}">Use ${rd.next} kg</button></div>`:`<div class="up">↑ Top of the range last time: add reps or a harder version</div>`;
   else if(rd&&rd.hard)flag=`<div class="up wa">You hit the top of the range last time, but it felt hard. Repeat this weight today.</div>`;
   else if(rd)last+=` · ${rd.top}/${rd.need} sets at ${rd.hi} reps`;
  }
  const ph=k==='r'?e.r[0]+(e.r[0]===e.r[1]?'':'–'+e.r[1]):k==='k'?Math.round(e.t/60):e.t,note=NOTES[e.n];
- const rows=c.sets.map((s,j)=>`<div class="st${s.done?' dn':''}"><span class="n">${j+1}</span>${k==='k'?'<span></span>':`<input inputmode="decimal" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${e.w==null&&e.wn==='Bodyweight'?'BW':'kg'}" aria-label="${esc(e.n)} set ${j+1} weight">`}<input inputmode="numeric" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${esc(ph)}" aria-label="${esc(e.n)} set ${j+1} ${k==='r'?'reps':k==='k'?'minutes':'seconds'}">${timed&&!s.done?`<button class="ck" data-a="hold" data-i="${i}" data-j="${j}" aria-label="Start ${esc(e.n)} timer, set ${j+1}">▶</button>`:`<button class="ck" data-a="tick" data-i="${i}" data-j="${j}" aria-label="${esc(e.n)} set ${j+1} done">✓</button>`}${s.done&&k==='r'?`<div class="ef"><span class="note" style="margin:0">Effort:</span>${[1,2,3].map(v=>`<button class="${+s.e===v?'on':''}" data-a="eff" data-i="${i}" data-j="${j}" data-e="${v}" aria-pressed="${+s.e===v}">${EFF[v]}</button>`).join('')}${s.pr?'<span class="prt">PR</span>':''}</div>`:''}</div>`).join('');
+ const rows=c.sets.map((s,j)=>`<div class="st${s.done?' dn':''}"><span class="n">${j+1}${cfg.wview==='focus'&&s.done&&c.le!==j&&(s.e||s.pr)?`<small>${s.e?EFF[s.e]:''}${s.pr?' PR':''}</small>`:''}</span>${k==='k'?'<span></span>':`<input inputmode="decimal" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${e.w==null&&e.wn==='Bodyweight'?'BW':'kg'}" aria-label="${esc(e.n)} set ${j+1} weight">`}<input inputmode="numeric" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${esc(ph)}" aria-label="${esc(e.n)} set ${j+1} ${k==='r'?'reps':k==='k'?'minutes':'seconds'}">${timed&&!s.done?`<button class="ck" data-a="hold" data-i="${i}" data-j="${j}" aria-label="Start ${esc(e.n)} timer, set ${j+1}">▶</button>`:`<button class="ck" data-a="tick" data-i="${i}" data-j="${j}" aria-label="${esc(e.n)} set ${j+1} done">✓</button>`}${s.done&&k==='r'&&(cfg.wview!=='focus'||c.le===j)?`<div class="ef"><span class="note" style="margin:0">Effort:</span>${[1,2,3].map(v=>`<button class="${+s.e===v?'on':''}" data-a="eff" data-i="${i}" data-j="${j}" data-e="${v}" aria-pressed="${+s.e===v}">${EFF[v]}</button>`).join('')}${s.pr?'<span class="prt">PR</span>':''}</div>`:''}</div>`).join('');
  const noteBox=noteI===i?`<div class="ntd"><textarea id="ntx" aria-label="Note for ${esc(e.n)}" placeholder="e.g. seat 4, handles on 2nd notch">${esc(note||'')}</textarea><div class="sm"><button class="pri" data-a="nsave" data-i="${i}">Save note</button><button data-a="ncancel">Cancel</button></div></div>`:note?`<p class="nt"><b>Note:</b> ${esc(note)}</p>`:'';
  return`<section class="ex"><div class="eh2"><h3>${esc(e.n)}</h3>${ib(e.n,e.m)}</div><p class="m">${esc(e.m)}</p><p class="pl">${esc(plan(e))}${e.wn?` · ${esc(e.wn)}`:''}</p>${e.from?`<p class="last">Swapped in for ${esc(e.from)}</p>`:''}${noteBox}${last?`<p class="last">${esc(last)}</p>`:''}${flag}<div class="sets"><div class="st h"><span>Set</span><span>${k==='k'?'':'Weight (kg)'}</span><span>${k==='r'?'Reps':k==='k'?'Minutes':'Seconds'}</span><span></span></div>${rows}</div><div class="sm"><button data-a="add" data-i="${i}">+ Set</button><button data-a="rm" data-i="${i}">− Set</button><button data-a="note" data-i="${i}">${note?'Edit note':'Note'}</button>${started?'':`<button data-a="swap" data-i="${i}">Swap</button>`}</div>${swapI===i?swapPanel(e,i):''}</section>`;
 }
@@ -583,7 +620,7 @@ function work(){
  if(foc){const st=steps();cur.fi=Math.max(0,Math.min(st.length-1,cur.fi||0));const s=st[cur.fi],nm=x=>x.walk?'Incline walk':t.ex[x.i].n,pv=st[cur.fi-1],nx=st[cur.fi+1];
   h+=`<div class="dots">${st.map((x,n)=>{const dn=x.walk?cur.walk:cur.ex[x.i].sets.every(q=>q.done);return`<button class="dot${n===cur.fi?' cur':''}${dn?' dn':''}" data-a="fgo" data-v="${n}" aria-label="${esc(nm(x))}${dn?', done':''}">${n+1}</button>`}).join('')}</div>`;
   h+=`<div class="focus">${s.walk?walkCard(w):exCard(t.ex[s.i],s.i)}</div>`;
-  h+=`<div class="fnav"><button class="ghost" data-a="fgo" data-v="${cur.fi-1}" ${pv?'':'disabled'}>← ${pv?esc(nm(pv)):'Back'}</button>${nx?`<button class="pri" data-a="fgo" data-v="${cur.fi+1}">${esc(nm(nx))} →</button>`:`<button class="pri" data-a="finish">Finish workout</button>`}</div><p class="note">Swipe left or right to move between exercises.</p>`;
+  h+=`<div class="fnav"><button class="ghost" data-a="fgo" data-v="${cur.fi-1}" ${pv?'':'disabled'}>← ${pv?esc(nm(pv)):'Back'}</button>${nx?`<button class="pri" data-a="fgo" data-v="${cur.fi+1}">${esc(nm(nx))} →</button>`:`<button class="pri" data-a="finish">Finish workout</button>`}</div><p class="note swn">Swipe left or right to move between exercises.</p>`;
   return h}
  h+=`<p class="note">Tick a set and its rest timer starts. <button class="ghost" data-a="stest" style="min-height:34px;font-size:13px;padding:0 10px">Test sound</button></p>`;
  if(w&&cur.key==='sa')h+=walkCard(w);
@@ -675,7 +712,7 @@ function setV(){
 <label class="sw"><span>Show the workout notification</span><input type="checkbox" id="clive" ${cfg.live?'checked':''}></label>
 <label class="sw" style="margin-top:14px"><span><b>Live countdown on the lock screen (experimental)</b>: shows as a media player with the rest countdown and next exercise. ⏭ skips rest, ⏩/⏪ add or remove 15 s, ⏸ turns it off until you tap the app. It keeps the app awake while locked, so the 5-second beeps still play. <b>It may pause YouTube Music</b> and uses a little more battery.</span><input type="checkbox" id="cmedia" ${cfg.media?'checked':''}></label>
 <p class="note">Notifications need to be allowed for the vibration option above to work. Samsung: to see the details while locked, go to Settings → Notifications → Lock screen notifications and choose to show content.</p></div>
-<div class="card"><h3>App and storage</h3><p>Installed on home screen: <b>${inst?'yes':'no'}</b>${!inst&&instP?'':''}</p>${!inst&&instP?'<div class="sm"><button class="acc" data-a="install">Install app</button></div>':!inst?'<p class="note">In Chrome: menu ⋮ → Add to home screen → Install. In Samsung Internet: menu ☰ → Add page to → Home screen.</p>':''}<p>Protected from automatic clearing: <b>${persisted===true?'yes':persisted===false?'not yet':'checking…'}</b></p>${persisted===false?'<div class="sm"><button data-a="persist">Ask to protect storage</button></div><p class="note">Installed apps are usually granted this. Clearing the site\'s data in browser settings still deletes it, so keep backups.</p>':''}<p class="note">Works fully offline once opened. Version 2.1</p></div>
+<div class="card"><h3>App and storage</h3><p>Installed on home screen: <b>${inst?'yes':'no'}</b>${!inst&&instP?'':''}</p>${!inst&&instP?'<div class="sm"><button class="acc" data-a="install">Install app</button></div>':!inst?'<p class="note">In Chrome: menu ⋮ → Add to home screen → Install. In Samsung Internet: menu ☰ → Add page to → Home screen.</p>':''}<p>Protected from automatic clearing: <b>${persisted===true?'yes':persisted===false?'not yet':'checking…'}</b></p>${persisted===false?'<div class="sm"><button data-a="persist">Ask to protect storage</button></div><p class="note">Installed apps are usually granted this. Clearing the site\'s data in browser settings still deletes it, so keep backups.</p>':''}<p class="note">Works fully offline once opened. Version 2.2</p></div>
 <div class="card"><h3>Delete everything</h3><p>Removes all workouts and templates from this phone.</p><div class="sm"><button data-a="wipe">${armed==='wipe'?'Tap again to delete all data':'Delete all data'}</button></div></div>`;
 }
 const bkData=()=>({app:'workout-tracker',version:2,exported:new Date().toISOString(),workouts:hist,templates:tpls,notes:NOTES});
@@ -721,7 +758,9 @@ function render(){
  KN=new Map();
  if(view==='work'&&!cur)view='home';
  if(view==='edit'&&!ed)view='home';
+ document.body.classList.toggle('wf',view==='work'&&!!cur&&cfg.wview==='focus');
  $('#app').innerHTML=({home,work,hist:histV,prog:progV,edit:editV,set:setV,sum:sumV})[view]();
+ if(document.body.classList.contains('wf')){const sl=document.querySelector('.focus .sets'),nx=sl&&sl.querySelector('.st:not(.h):not(.dn)');if(sl&&nx){const t=nx.offsetTop-sl.offsetTop-sl.clientHeight+nx.offsetHeight+8;if(t>sl.scrollTop)sl.scrollTop=t}}
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===view||(b.dataset.go==='home'&&(view==='work'||view==='edit'))||(b.dataset.go==='hist'&&view==='sum'))));
  tick();
 }
@@ -876,7 +915,7 @@ document.addEventListener('click',ev=>{
   toast('Lock your phone now. In 8 seconds a test notification should vibrate.');setTimeout(()=>{try{swReg.showNotification('Test: rest over',{body:'If the phone vibrated, lock-screen alerts work.',tag:'wt-test',renotify:true,vibrate:[700,200,700,200,1000],icon:'icon-192.png',badge:'icon-192.png'})}catch(e){}},8000)}
  else if(a==='pick'){cfg.tone=b.dataset.tone;LS.set('wt_cfg',cfg);document.querySelectorAll('[data-a=pick]').forEach(x=>{const on=x.dataset.tone===cfg.tone;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});toast(`${TONES[cfg.tone].name} selected`)}
  else if(a==='tick'){const e=cur.tpl.ex[i],s=cur.ex[i].sets[j],k=kindOf(e);s.done=!s.done;
-  if(s.done){if(s.r===''||s.r==null)s.r=k==='r'?e.r[0]:k==='k'?Math.round(e.t/60):e.t;if(k==='r')prCheck(i,j);afterSet(i,j);autoNext(i)}else{s.pr=false;s.e=null;liveN('plain')}
+  if(s.done){cur.ex[i].le=j;if(s.r===''||s.r==null)s.r=k==='r'?e.r[0]:k==='k'?Math.round(e.t/60):e.t;if(k==='r')prCheck(i,j);afterSet(i,j);autoNext(i)}else{s.pr=false;s.e=null;liveN('plain')}
   save();render()}
  else if(a==='hold'){const e=cur.tpl.ex[i],s=cur.ex[i].sets[j],k=kindOf(e),v=num(s.r)||(k==='k'?Math.round(e.t/60):e.t);s.r=v;save();
   startT(v*(k==='k'?60:1),`${e.n} · set ${j+1}`,'hold',()=>{if(!cur||!cur.ex[i])return;s.done=true;afterSet(i,j);autoNext(i);save();if(view==='work')render()})}
@@ -961,6 +1000,7 @@ document.addEventListener('click',()=>{if(persisted===false&&navigator.storage&&
 document.addEventListener('click',ev=>{if(ev.target.id==='info')closeInfo()});
 addEventListener('popstate',()=>{if(infoOpen)closeInfo(true)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&infoOpen)closeInfo()});
+try{new ResizeObserver(()=>{const r=document.querySelector('#tm .in').getBoundingClientRect();if(r.height)document.body.style.setProperty('--tmh',Math.ceil(r.height+8)+'px')}).observe(document.querySelector('#tm .in'))}catch(e){}
 let tx0=null,ty0=0;
 document.addEventListener('touchstart',e=>{if(view!=='work'||cfg.wview!=='focus'||e.target.closest('input,textarea,.pk,.dots')){tx0=null;return}tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx0==null||!cur)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const v=(cur.fi||0)+(dx<0?1:-1);if(v>=0&&v<steps().length){cur.fi=v;noteI=null;swapI=null;save();render();scrollTo(0,0)}}},{passive:true});
